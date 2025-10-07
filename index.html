@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday - Tăng Minh Ngọc</title>
+<meta name="description" content="Happy 20th Birthday Tăng Minh Ngọc - 08/10/2005">
+<link rel="preload" href="tmn.jpg" as="image">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:radial-gradient(1200px 600px at 20% 10%,#ffe6f2 0,#fff 60%),linear-gradient(180deg,#fff,#fff7fb);color:#2d2a32;}
+.container{min-height:100%;display:flex;flex-direction:column;}
+header{position:relative;text-align:center;padding:56px 16px 24px;}
+.title{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#c2185b,#7b1fa2,#1976d2);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 0 rgba(0,0,0,.06)}
+.subtitle{margin-top:8px;font-size:16px;color:#6b6673}
+.hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;max-width:1100px;margin:24px auto;padding:0 16px 24px}
+.photo{width:100%;max-width:560px;justify-self:center;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(25,118,210,.25),0 6px 20px rgba(0,0,0,.08);transform:translateY(10px);animation:float 6s ease-in-out infinite}
+.photo img{display:block;width:100%;height:auto}
+@keyframes float{0%,100%{transform:translateY(10px)}50%{transform:translateY(-10px)}}
+.card{background:#fff;border:1px solid #f0e7f3;border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(123,31,162,.08);}
+.message{font-size:18px;line-height:1.7;color:#3b3642}
+.accent{color:#c2185b;font-weight:700}
+.countdown{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.time{min-width:90px;padding:12px 10px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff0f6);border:1px solid #f1d7e4;text-align:center}
+.time .num{font-size:28px;font-weight:800;color:#7b1fa2}
+.time .lbl{font-size:12px;color:#6b6673;letter-spacing:.8px;text-transform:uppercase}
+.actions{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{appearance:none;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .1s ease,box-shadow .2s ease}
+.btn-primary{background:linear-gradient(90deg,#7b1fa2,#1976d2);color:#fff;box-shadow:0 8px 20px rgba(25,118,210,.3)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-ghost{background:#fff;color:#7b1fa2;border:1px solid #e7dbef}
+footer{margin-top:auto;text-align:center;padding:28px 16px;color:#8a8592;font-size:13px}
+.confetti{pointer-events:none;position:fixed;inset:0}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1fr}.left{order:2}.right{order:1}.title{font-size:56px}.subtitle{font-size:18px}.message{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 class="title">Happy 20th Birthday, Tăng Minh Ngọc! 🎉</h1>
+    <p class="subtitle">Born 08/10/2005 • Celebrating 20 amazing years</p>
+  </header>
+
+  <main class="hero">
+    <div class="right photo">
+      <img src="tmn.jpg" alt="Tăng Minh Ngọc" loading="eager">
+    </div>
+    <div class="left card">
+      <p class="message">
+        Wishing you a day filled with <span class="accent">joy</span>, a year filled with <span class="accent">adventures</span>, and a life full of <span class="accent">love</span>. May your 20s be your brightest chapter yet!
+      </p>
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="time"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+        <div class="time"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+        <div class="time"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+        <div class="time"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="confettiBtn">Celebrate 🎊</button>
+      </div>
+    </div>
+  </main>
+
+  <canvas class="confetti" id="confetti"></canvas>
+
+  <footer>
+    Made with ❤️ for Ngọc • 20th Birthday • 08/10/2025
+  </footer>
+</div>
+
+<script>
+// Countdown to next Oct 8th (08/10) in local time
+(function(){
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  let target = new Date(currentYear, 9, 8, 0, 0, 0); // Month is 0-indexed; 9 => October
+  if (now > target) target = new Date(currentYear + 1, 9, 8, 0, 0, 0);
+
+  function update(){
+    const diff = target - new Date();
+    if (diff <= 0) return showZero();
+    const s = Math.floor(diff/1000);
+    const d = Math.floor(s/86400);
+    const h = Math.floor((s%86400)/3600);
+    const m = Math.floor((s%3600)/60);
+    const ss = s%60;
+    set('d', d); set('h', h); set('m', m); set('s', ss);
+  }
+  function set(id,val){ const el=document.getElementById(id); if(el) el.textContent = String(val).padStart(2,'0'); }
+  function showZero(){ ['d','h','m','s'].forEach(id=>set(id,0)); }
+  update(); setInterval(update,1000);
+})();
+
+// Minimal confetti
+(function(){
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  const particles = []; const colors = ['#c2185b','#7b1fa2','#1976d2','#ffc107','#4caf50'];
+  const flowers = [];
+  let w,h; function resize(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; } resize();
+  window.addEventListener('resize', resize);
+  for(let i=0;i<120;i++){ particles.push(spawn()); }
+  function spawn(){ return { x:Math.random()*w, y:Math.random()*-h, r:4+Math.random()*6, c:colors[(Math.random()*colors.length)|0], v:1+Math.random()*3, a:Math.random()*Math.PI*2 } }
+  function spawnFlower(x,y){
+    const petalColor = colors[(Math.random()*colors.length)|0];
+    const centerColor = '#ffd166';
+    flowers.push({ x, y, t:0, rot:Math.random()*Math.PI, petals:5+((Math.random()*3)|0), petalColor, centerColor, life:120 + (Math.random()*40|0) });
+  }
+  function drawFlower(f){
+    const ease = (u)=>1- Math.pow(1-u,3);
+    const u = Math.min(1, f.t/60);
+    const scale = 0.5 + 0.8*ease(u);
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.rot);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (f.life - f.t)/40));
+    // petals
+    for(let i=0;i<f.petals;i++){
+      ctx.save();
+      ctx.rotate((i*Math.PI*2)/f.petals);
+      ctx.fillStyle = f.petalColor;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 10*scale, 24*scale, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // center
+    ctx.fillStyle = f.centerColor;
+    ctx.beginPath();
+    ctx.arc(0,0,8*scale,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+  function step(){
+    ctx.clearRect(0,0,w,h);
+    // confetti
+    particles.forEach(p=>{ p.y+=p.v; p.x+=Math.sin(p.a)*0.8; p.a+=0.02; if(p.y>h+20){ p.x=Math.random()*w; p.y=-20; } ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); });
+    // flowers
+    for(let i=flowers.length-1;i>=0;i--){ const f=flowers[i]; drawFlower(f); f.t++; if(f.t>f.life) flowers.splice(i,1); }
+    requestAnimationFrame(step);
+  }
+  step();
+  document.getElementById('confettiBtn').addEventListener('click', ()=>{
+    for(let i=0;i<40;i++) particles.push(spawn());
+    for(let i=0;i<14;i++) spawnFlower(Math.random()*w, Math.random()*h*0.9);
+  });
+})();
+
+// flower music removed
+</script>
+</body>
+</html>
+
